@@ -1,0 +1,22 @@
+[package]
+name = "universal-video-downloader"
+version = "0.1.0"
+description = "Download video or audio from any link"
+edition = "2024"
+
+[lib]
+name = "uvd_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+fs4 = "0.13"
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2.13", features = [] }
+tauri-plugin-dialog = "2.9"
+tauri-plugin-opener = "2.7"
+tauri-plugin-shell = "2.6"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-window-state = "2.5"

@@ -1,6 +1,6 @@
-import { Download } from "lucide-react";
+import { Download, ListVideo } from "lucide-react";
 import { useState } from "react";
-import { startDownload } from "../lib/actions";
+import { analyze, downloadVideo } from "../lib/actions";
 import { containerLabel, formatBytes, formatDuration, qualityLabel } from "../lib/format";
 import { useApp } from "../lib/store";
 import type { FormatOption, Quality, VideoInfo } from "../lib/types";
@@ -8,7 +8,13 @@ import { Button } from "./Button";
 import { SiteBadge } from "./SiteBadge";
 import { Thumbnail } from "./Thumbnail";
 
-export function VideoCard({ video }: { video: VideoInfo }) {
+interface VideoCardProps {
+  video: VideoInfo;
+  /** Set when the pasted link also named the playlist this video belongs to. */
+  playlistUrl: string | null;
+}
+
+export function VideoCard({ video, playlistUrl }: VideoCardProps) {
   const defaultQuality = useApp((state) => state.settings.defaultQuality);
   const [picked, setPicked] = useState<Quality | null>(null);
   // The preferred quality may not exist for this video, so fall back to the first one offered.
@@ -48,13 +54,18 @@ export function VideoCard({ video }: { video: VideoInfo }) {
         ))}
       </fieldset>
 
-      <div className="flex justify-end border-t border-line p-5">
+      <div className="flex justify-end gap-3 border-t border-line p-5">
+        {playlistUrl !== null && (
+          <Button size="lg" icon={ListVideo} onClick={() => void analyze(playlistUrl)}>
+            Show whole playlist
+          </Button>
+        )}
         <Button
           variant="primary"
           size="lg"
           icon={Download}
           disabled={selected === undefined}
-          onClick={() => selected && startDownload(video, selected.quality)}
+          onClick={() => selected && void downloadVideo(video, selected)}
         >
           Download {selected && containerLabel(selected.quality)}
         </Button>

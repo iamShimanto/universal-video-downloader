@@ -1,17 +1,22 @@
 {
   "name": "universal-video-downloader",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && tsc -p extension && vite build && npm run build:extension",
+    "build:extension": "node scripts/build-extension.mjs",
+    "build:helper": "cargo build --manifest-path src-tauri/Cargo.toml --bin native-host",
+    "build:linux": "node scripts/build-linux.mjs",
     "tauri": "tauri",
     "sidecars": "node scripts/fetch-sidecars.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-clipboard-manager": "^2.5.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
     "lucide-react": "^1.96.0",
@@ -22,6 +27,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/cli": "^2.13.1",
+    "@types/chrome": "^0.3.10",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",

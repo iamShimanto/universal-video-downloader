@@ -1,6 +1,6 @@
 import { Pause, Play, RotateCw, X } from "lucide-react";
-import { cancelDownload, pauseDownload, resumeDownload } from "../lib/actions";
-import { containerLabel, formatBytes, formatDuration, qualityLabel } from "../lib/format";
+import { cancelDownload, pauseDownload, resumeDownloads } from "../lib/actions";
+import { formatBytes, formatDuration, formatLabel } from "../lib/format";
 import type { QueueItem, QueueStatus } from "../lib/types";
 import { IconButton } from "./Button";
 import { SiteBadge } from "./SiteBadge";
@@ -24,7 +24,7 @@ export function QueueCard({ item }: { item: QueueItem }) {
         <div className="flex justify-between gap-4 text-[13px] text-secondary tabular-nums">
           <StatusText item={item} />
           <span className="shrink-0">
-            {qualityLabel(item.quality)} {containerLabel(item.quality)}
+            {formatLabel(item.quality)}
             {item.sizeBytes !== null && `, ${formatBytes(item.sizeBytes)}`}
           </span>
         </div>
@@ -32,7 +32,7 @@ export function QueueCard({ item }: { item: QueueItem }) {
 
       <div className="flex">
         <PrimaryControl item={item} />
-        <IconButton icon={X} label="Cancel" danger onClick={() => cancelDownload(item.id)} />
+        <IconButton icon={X} label="Cancel" danger onClick={() => void cancelDownload(item.id)} />
       </div>
     </li>
   );
@@ -41,12 +41,12 @@ export function QueueCard({ item }: { item: QueueItem }) {
 function PrimaryControl({ item }: { item: QueueItem }) {
   switch (item.status) {
     case "downloading":
-      return <IconButton icon={Pause} label="Pause" onClick={() => pauseDownload(item.id)} />;
+      return <IconButton icon={Pause} label="Pause" onClick={() => void pauseDownload(item.id)} />;
     case "paused":
     case "interrupted":
-      return <IconButton icon={Play} label="Resume" onClick={() => resumeDownload(item.id)} />;
+      return <IconButton icon={Play} label="Resume" onClick={() => void resumeDownloads([item.id])} />;
     case "failed":
-      return <IconButton icon={RotateCw} label="Try again" onClick={() => resumeDownload(item.id)} />;
+      return <IconButton icon={RotateCw} label="Try again" onClick={() => void resumeDownloads([item.id])} />;
     case "queued":
       return null;
   }
@@ -63,6 +63,8 @@ function StatusText({ item }: { item: QueueItem }) {
     case "failed":
       return <span className="text-danger">{item.error ?? "Download failed"}</span>;
     case "downloading":
+      if (item.needsDetails) return <span>Getting video details</span>;
+      if (item.percent >= 100) return <span>Finishing up</span>;
       return (
         <span className="flex gap-4">
           <span className="w-9 font-medium text-platinum">{Math.round(item.percent)}%</span>

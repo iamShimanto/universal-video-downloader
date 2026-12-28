@@ -1,10 +1,11 @@
-import { ListVideo } from "lucide-react";
+import { ListVideo, Play } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "../components/Button";
 import { EmptyState } from "../components/EmptyState";
 import { HistoryRow } from "../components/HistoryItem";
 import { PageLayout } from "../components/PageLayout";
 import { QueueCard } from "../components/QueueCard";
+import { resumeDownloads } from "../lib/actions";
 import { isToday } from "../lib/format";
 import { useApp } from "../lib/store";
 
@@ -15,6 +16,9 @@ export function QueuePage() {
 
   const waiting = queue.filter((item) => item.status === "queued");
   const active = queue.filter((item) => item.status !== "queued");
+  const stopped = queue.filter(
+    (item) => item.status === "paused" || item.status === "interrupted",
+  );
   const completedToday = history.filter((entry) => isToday(entry.downloadedAt));
 
   if (queue.length === 0 && completedToday.length === 0) {
@@ -30,8 +34,14 @@ export function QueuePage() {
     );
   }
 
+  const toolbar = stopped.length > 1 && (
+    <Button icon={Play} onClick={() => void resumeDownloads(stopped.map((item) => item.id))}>
+      Resume all
+    </Button>
+  );
+
   return (
-    <PageLayout title="Queue">
+    <PageLayout title="Queue" toolbar={toolbar}>
       <div className="flex flex-col gap-8">
         {active.length > 0 && (
           <Section title="Active">

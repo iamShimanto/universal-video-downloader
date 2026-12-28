@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Video Downloader",
+  "description": "Send videos from any page to the Universal Video Downloader app.",
+  "version": "0.0.0",
+  "minimum_chrome_version": "127",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7gRqbfPb46Vhmv0LOPflUytSWRknWF4nD5HtZQ9kwdCk9dHT2u/1IWmjiYf8g8i46jZWPkLZNWz9ebo6ueUzayxIAuAGJkws5fjXg17sbvPN27z3NWJ1c3boLRTrI7wPETJZVszy5ACRembWqlI+miAN7swQ0wOXOMNZY9+YxljfhKoYP5dwrprqIhe+yLqJW0OK2R/yJNhqEQy3ZS7FHI79jnQZ0b0MwIyOKzucdR/yYDB8Fsf2KtdlGTulz/sHSQOf/ukMn7CtU6UwNe8zbK3E2G0DOKS5nmx1s3t0eV2MPPAzgAD9yGBZS7X5QYXhQDKPrO/f/XJme4HBI05kgQIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Universal Video Downloader",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "nativeMessaging",
+    "storage"
+  ]
+}

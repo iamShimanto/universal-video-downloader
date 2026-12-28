@@ -1,7 +1,5 @@
 import type { Quality } from "./types";
 
-export const QUALITIES: readonly Quality[] = ["best", "1080", "720", "480", "360", "mp3"];
-
 const QUALITY_LABELS: Record<Quality, string> = {
   best: "Best available",
   "1080": "1080p",
@@ -13,7 +11,15 @@ const QUALITY_LABELS: Record<Quality, string> = {
 
 export const qualityLabel = (quality: Quality) => QUALITY_LABELS[quality];
 
+const QUALITIES: readonly Quality[] = ["best", "1080", "720", "480", "360", "mp3"];
+
+export const QUALITY_OPTIONS = QUALITIES.map((value) => ({ value, label: qualityLabel(value) }));
+
 export const containerLabel = (quality: Quality) => (quality === "mp3" ? "MP3" : "MP4");
+
+/** For example "1080p MP4", or "MP3" for audio. */
+export const formatLabel = (quality: Quality) =>
+  quality === "mp3" ? "MP3" : `${qualityLabel(quality)} MP4`;
 
 export function formatBytes(bytes: number): string {
   const units = ["B", "KB", "MB", "GB", "TB"];
@@ -41,10 +47,17 @@ export function isToday(timestamp: number): boolean {
   return new Date(timestamp).toDateString() === new Date().toDateString();
 }
 
+export const formatDay = (timestamp: number) =>
+  new Date(timestamp).toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
 export function formatDate(timestamp: number): string {
   const date = new Date(timestamp);
   if (isToday(timestamp)) {
     return `Today, ${date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
   }
-  return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  return formatDay(timestamp);
 }

@@ -1,7 +1,11 @@
 import { FolderOpen, Play, RotateCw, Trash2 } from "lucide-react";
-import { downloadAgain, openContainingFolder, openDownloadedFile } from "../lib/actions";
+import {
+  downloadAgain,
+  openContainingFolder,
+  openDownloadedFile,
+  removeHistoryEntry,
+} from "../lib/actions";
 import { formatBytes, formatDate } from "../lib/format";
-import { useApp } from "../lib/store";
 import type { HistoryEntry } from "../lib/types";
 import { IconButton } from "./Button";
 import { SiteBadge } from "./SiteBadge";
@@ -54,8 +58,6 @@ function Details({ entry }: HistoryItemProps) {
 }
 
 function Actions({ entry }: HistoryItemProps) {
-  const removeHistoryEntry = useApp((state) => state.removeHistoryEntry);
-
   return (
     <div className="flex">
       <IconButton
@@ -71,13 +73,13 @@ function Actions({ entry }: HistoryItemProps) {
       <IconButton
         icon={RotateCw}
         label="Download again"
-        onClick={() => downloadAgain(entry.url, entry.quality)}
+        onClick={() => void downloadAgain(entry)}
       />
       <IconButton
         icon={Trash2}
         label="Remove from history"
         danger
-        onClick={() => removeHistoryEntry(entry.id)}
+        onClick={() => void removeHistoryEntry(entry.id)}
       />
     </div>
   );

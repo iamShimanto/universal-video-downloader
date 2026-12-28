@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Universal Video Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/48.png" alt="" width="28" height="28" />
+      <h1>Video Downloader</h1>
+      <div id="status" role="status"></div>
+    </header>
+    <section id="setup" hidden>
+      <h2>Finish setting up</h2>
+      <p>
+        Open the Universal Video Downloader app, go to Settings, and choose Install Chrome
+        Extension Bridge. Then open this again.
+      </p>
+    </section>
+    <fieldset id="qualities">
+      <legend>Quality</legend>
+    </fieldset>
+    <main id="list"></main>
+    <footer id="site" hidden>
+      <label>
+        <span id="site-label"></span>
+        <input id="site-switch" type="checkbox" role="switch" />
+      </label>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

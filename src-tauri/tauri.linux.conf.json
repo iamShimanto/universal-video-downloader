@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "externalBin": [],
+    "resources": {
+      "binaries/yt-dlp-x86_64-unknown-linux-gnu": "tools/yt-dlp",
+      "binaries/ffmpeg-x86_64-unknown-linux-gnu": "tools/ffmpeg",
+      "binaries/ffprobe-x86_64-unknown-linux-gnu": "tools/ffprobe",
+      "binaries/deno-x86_64-unknown-linux-gnu": "tools/deno"
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "libasound2"
+        ]
+      }
+    }
+  }
+}

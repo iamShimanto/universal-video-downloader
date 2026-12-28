@@ -1,8 +1,9 @@
-import { useEffect, type ComponentType } from "react";
+import type { ComponentType } from "react";
+import { DropOverlay } from "./components/DropOverlay";
+import { DuplicateDialog } from "./components/DuplicateDialog";
 import { Sidebar } from "./components/Sidebar";
 import { TitleBar } from "./components/TitleBar";
 import { Toaster } from "./components/Toaster";
-import { loadDownloadFolder, loadToolVersions } from "./lib/actions";
 import { useApp } from "./lib/store";
 import type { Page } from "./lib/types";
 import { DownloadPage } from "./pages/DownloadPage";
@@ -21,11 +22,6 @@ export function App() {
   const page = useApp((state) => state.page);
   const CurrentPage = PAGES[page];
 
-  useEffect(() => {
-    void loadDownloadFolder();
-    void loadToolVersions();
-  }, []);
-
   return (
     <div className="flex h-full">
       <Sidebar />
@@ -35,6 +31,8 @@ export function App() {
           <CurrentPage />
         </main>
       </div>
+      <DuplicateDialog />
+      <DropOverlay />
       <Toaster />
     </div>
   );

@@ -10,6 +10,7 @@
     "build:extension": "node scripts/build-extension.mjs",
     "build:helper": "cargo build --manifest-path src-tauri/Cargo.toml --bin native-host",
     "build:linux": "node scripts/build-linux.mjs",
+    "build:arch": "node scripts/build-arch.mjs",
     "tauri": "tauri",
     "sidecars": "node scripts/fetch-sidecars.mjs"
   },

@@ -57,6 +57,7 @@ There are no ready-made downloads yet, so [build the installer](#build-the-insta
 | --- | --- | --- |
 | Windows | `.msi` | Open it and follow the steps |
 | Ubuntu, Debian | `.deb` | `sudo apt install ./<file>.deb` |
+| Arch Linux | `.pkg.tar.zst` | `sudo pacman -U <file>.pkg.tar.zst` |
 | Other Linux | `.AppImage` | `chmod +x <file>.AppImage`, then open it |
 
 > [!NOTE]
@@ -88,7 +89,8 @@ In **Settings**, under **Account cookies**, choose the browser where you're sign
 You need [Node.js](https://nodejs.org) and [Rust](https://rustup.rs), plus:
 
 - **Windows:** the Visual Studio C++ build tools
-- **Linux:** the packages listed in [scripts/linux/Dockerfile](scripts/linux/Dockerfile)
+- **Ubuntu, Debian:** the packages listed in [scripts/linux/Dockerfile](scripts/linux/Dockerfile)
+- **Arch Linux:** `sudo pacman -S --needed base-devel rustup unzip webkit2gtk-4.1 libayatana-appindicator`, then `rustup default stable`
 
 ```bash
 npm install
@@ -109,6 +111,7 @@ cargo test
 | --- | --- |
 | `npm run tauri build` | On Windows, an `.msi` in `src-tauri/target/release/bundle/msi` |
 | `npm run build:linux` | A `.deb` and an `.AppImage` in `dist-linux`. Needs Docker, and also works on Windows |
+| `npm run build:arch` | On Arch Linux, a `.pkg.tar.zst` in `dist-linux/arch`. Doesn't need Docker |
 
 To build on Linux without Docker, run `NO_STRIP=true npm run tauri build`. Without `NO_STRIP`, the AppImage tool damages the bundled yt-dlp.
 

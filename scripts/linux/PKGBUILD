@@ -1,0 +1,20 @@
+# Repackages Tauri's .deb for Arch Linux. Run it with `npm run build:arch`.
+pkgname=universal-video-downloader-bin
+pkgver=0.0.0 # scripts/build-arch.mjs fills in the app's version
+pkgrel=1
+pkgdesc="Download video or audio from any link"
+arch=('x86_64')
+url="https://github.com/iamShimanto/universal-video-downloader"
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'alsa-lib')
+provides=('universal-video-downloader')
+conflicts=('universal-video-downloader')
+# Stripping would cut off the Python program inside yt-dlp.
+options=('!strip' '!debug')
+source=('uvd.deb')
+noextract=('uvd.deb')
+sha256sums=('SKIP')
+
+package() {
+  bsdtar -xOf "$srcdir/uvd.deb" data.tar.gz | bsdtar -xf - -C "$pkgdir"
+}

@@ -93,7 +93,13 @@ fn deliver_from_args(app: &AppHandle, args: &[String]) {
 fn setup(app: &App) -> Result<(), Box<dyn Error>> {
     let data_dir = app.path().app_local_data_dir()?;
     fs::create_dir_all(&data_dir)?;
-    let default_folder = app.path().download_dir()?.display().to_string();
+    // Linux has no Downloads folder until xdg-user-dirs sets one up.
+    let default_folder = app
+        .path()
+        .download_dir()
+        .or_else(|_| app.path().home_dir().map(|home| home.join("Downloads")))?
+        .display()
+        .to_string();
 
     let db = Db::open(&data_dir.join("app.db"))?;
     let settings = Settings::restore(db.settings()?.as_deref(), &default_folder);

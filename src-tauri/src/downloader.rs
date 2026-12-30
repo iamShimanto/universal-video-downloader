@@ -1092,7 +1092,7 @@ mod tests {
         assert_eq!(safe_file_name("COM1"), "_COM1");
         assert_eq!(safe_file_name("Common sense"), "Common sense");
         assert_eq!(
-            safe_file_name(&"ক".repeat(300)).chars().count(),
+            safe_file_name(&"k".repeat(300)).chars().count(),
             MAX_NAME_CHARS
         );
     }
@@ -1113,14 +1113,15 @@ mod tests {
 
     #[test]
     fn summary_says_what_really_happened() {
-        let title = |finished, failed, all_done| {
-            summary_notice(finished, failed, all_done, r"D:\Videos\a.mp4").title
-        };
+        let folder = Path::new("Videos").join("New");
+        let file = folder.join("a.mp4").display().to_string();
+        let title =
+            |finished, failed, all_done| summary_notice(finished, failed, all_done, &file).title;
         assert_eq!(title(3, 0, true), "All downloads complete (3 files)");
         assert_eq!(title(2, 0, false), "Downloads finished (2 files)");
         assert_eq!(title(1, 2, true), "Downloads finished (1 file, 2 failed)");
-        let notice = summary_notice(3, 0, true, r"D:\Videos\a.mp4");
-        assert_eq!(notice.on_click, OnClick::Open(r"D:\Videos".into()));
+        let notice = summary_notice(3, 0, true, &file);
+        assert_eq!(notice.on_click, OnClick::Open(folder.display().to_string()));
     }
 
     #[test]

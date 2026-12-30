@@ -35,6 +35,8 @@ docker(
   "-v", "uvd-linux-cargo:/opt/cargo/registry",
   // Stripping would cut off the Python program inside yt-dlp.
   "-e", "NO_STRIP=true",
+  // Set this to 1 or 2 if Docker has little memory.
+  "-e", "CARGO_BUILD_JOBS",
   IMAGE,
   "bash", "-c", STEPS,
 );
